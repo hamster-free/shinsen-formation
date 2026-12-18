@@ -238,6 +238,7 @@ body[data-bg="kasumi"]{background-color:#f1ebdb;background-image:linear-gradient
 
 @media all and (display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 .legal{margin:6px 0 24px;padding-top:10px;border-top:1px solid rgba(0,0,0,.12);font-size:11px;line-height:1.7;color:var(--sub,#6b5d45)}.legal p{margin:0 0 4px}
+.guide{margin:10px 0;border:1px solid rgba(0,0,0,.15);border-radius:8px;background:rgba(255,255,255,.7);padding:6px 12px;font-size:13px;line-height:1.7}.guide summary{cursor:pointer;font-weight:700}.guide h4{margin:10px 0 2px;font-size:13px;color:#2c4a6b}.guide ul{margin:0;padding-left:20px}
 </style>
 </head>
 <body data-bg="sei">
@@ -251,6 +252,22 @@ body[data-bg="kasumi"]{background-color:#f1ebdb;background-image:linear-gradient
 <div class="squads" id="squads"></div>
 <p class="hint">武将の画像や名前、戦法をタップするとリストから選べます。リストに無いものは「データ管理」から登録してください。</p>
 <footer class="foot"><button class="btn pri" data-act="own">所有武将・戦法の登録</button><button class="btn pri" data-act="mg">データ管理</button><small>所有登録 / 武将・戦法の登録・編集 / バックアップ</small></footer>
+<details class="guide"><summary>データの保存について(はじめにお読みください)</summary>
+<h4>保存のしくみ</h4>
+<ul><li>入力した編成や、登録した武将・戦法・所有情報は、<b>お使いの端末のブラウザ内</b>に自動で保存されます。保存ボタンは要りません。</li>
+<li>データはサーバーには送られません。他の人には見えず、他の人の画面にも影響しません。</li>
+<li>保存先は「このページのアドレス」と「使っているブラウザ」の組み合わせごとに別々です。たとえば、Safariで作った編成は、Chromeやホーム画面に追加したアプリでは表示されません。</li></ul>
+<h4>データが消えることがあります</h4>
+<ul><li>ブラウザの「履歴・サイトデータ」を消去したとき</li>
+<li>プライベートブラウズ(シークレットモード)で使ったとき</li>
+<li>スマホで長期間開かず、端末が空き容量を確保するために整理したとき</li>
+<li>ページのアドレス(URL)が変わったとき</li>
+<li>端末やブラウザを買い替えたとき</li></ul>
+<h4>バックアップのおすすめ</h4>
+<ul><li>編成: 画面上部の「編成の共有」→ 書き出し(ファイルとして保存)</li>
+<li>武将・戦法・所有情報: このすぐ上の「データ管理」→「データを書き出す」</li>
+<li>復元や、別の端末への引っ越しは、同じ画面の「ファイルから読み込む」で行えます。</li>
+<li>大きな変更をしたあとは、こまめに書き出しておくと安心です。</li></ul></details>
 <div class="legal"><p>本ツールは『信長の野望 真戦』の<b>非公式のファンメイドツール</b>です。株式会社コーエーテクモゲームスおよびQookka Entertainment Limitedとは一切関係ありません。</p><p>『信長の野望 真戦』に関する名称・画像・データの著作権その他の権利は、各権利者に帰属します。</p><p>©Qookka Entertainment Limited. All Rights Reserved.<br>©コーエーテクモゲームス All rights reserved.</p></div>
 </main>
 <div id="ov" class="ov" hidden></div><input type="file" id="impf" accept=".json,application/json" hidden>
