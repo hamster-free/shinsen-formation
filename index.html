@@ -15,8 +15,7 @@
 <meta name="claude:search" content="信長の野望 真戦の武将編成を作って保存するツール。3人1部隊、5部隊で1グループ、最大3グループ。武将と戦法をリストから選び、凸数を設定する。武将画像や戦法の効果は自分で登録でき、画像のファイル名から一括登録もできる。藍色を基調にした和風のデザイン。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#eceeed;--panel:#fafaf8;--ink:#1d2430;--sub:#6a7480;--line:#d3d8d8;--ai:#284b6b;--ai-ink:#fff;--gold:#b8892b;--slot:#e3e7e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+<style>:root{color-scheme:light;--bg:#eceeed;--panel:#fafaf8;--ink:#1d2430;--sub:#6a7480;--line:#d3d8d8;--ai:#284b6b;--ai-ink:#fff;--gold:#b8892b;--slot:#e3e7e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans JP",system-ui,sans-serif}
@@ -112,13 +111,36 @@ textarea.t{min-height:70px;resize:vertical;font-family:ui-monospace,monospace;fo
 .tc.lk{opacity:.45;filter:grayscale(1)}
 .tc.kin{background:rgba(190,150,50,.35)}
 .sd{margin-left:auto;padding:2px 8px;font-size:11px}
-
 .hgb{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:5px 8px;border:1px dashed var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:12px;text-align:left;cursor:pointer}
-.hgb.none{cursor:default;color:var(--sub)}.hgb.on{border-style:solid;border-color:var(--ai)}.hgb b{color:var(--ai);font-size:11px;flex:none}.hgb img{width:22px;height:22px;border-radius:50%;flex:none}.hgb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hgb em{font-style:normal;color:var(--sub);flex:none}
-.hgcat{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.hgh{margin:10px 0 4px;font-size:13px}.hgh small{font-weight:400;color:var(--sub)}
-.hgki{display:grid;gap:6px}.hgk{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px;font:inherit;cursor:pointer}.hgk.on{border:2px solid var(--ai);background:#e8eef4}.hgk img,.hgs img{width:40px;height:40px;border-radius:50%;flex:none}.hgk span{display:flex;flex-direction:column;gap:2px;font-size:12px}.hgk i{font-style:normal;color:var(--sub)}
-.hgse{display:grid;gap:6px}.hgs{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px}.hgs.on{border-color:var(--ai);background:#e8eef4}.hgs .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12px}.hgs .tx i{font-style:normal;color:var(--sub)}
-.hgs .pts{display:flex;gap:2px;flex:none}.hgs .pts button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:4px;font:inherit;cursor:pointer}.hgs .pts button.on{background:var(--ai);color:#fff;border-color:var(--ai)}
+.hgb.none{cursor:default;color:var(--sub)}
+.hgb.on{border-style:solid;border-color:var(--ai)}
+.hgb b{color:var(--ai);font-size:11px;flex:none}
+.hgb img{width:22px;height:22px;border-radius:50%;flex:none}
+.hgb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hgb em{font-style:normal;color:var(--sub);flex:none}
+.hgcat{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.hgh{margin:10px 0 4px;font-size:13px}
+.hgh small{font-weight:400;color:var(--sub)}
+.hgki{display:grid;gap:6px}
+.hgk{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px;font:inherit;cursor:pointer}
+.hgk.on{border:2px solid var(--ai);background:#e8eef4}
+.hgk img,.hgs img{width:40px;height:40px;border-radius:50%;flex:none}
+.hgk span{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.hgk i{font-style:normal;color:var(--sub)}
+.hgse{display:grid;gap:6px}
+.hgs{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px}
+.hgs.on{border-color:var(--ai);background:#e8eef4}
+.hgs .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.hgs .tx i{font-style:normal;color:var(--sub)}
+.hgs .pts{display:flex;gap:2px;flex:none}
+.hgs .pts button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:4px;font:inherit;cursor:pointer}
+.hgs .pts button.on{background:var(--ai);color:#fff;border-color:var(--ai)}
+.hgc{display:block;width:100%;margin:4px 0;padding:3px 6px;border:1px dashed var(--line);border-radius:5px;background:#fff;color:var(--ink);font:inherit;font-size:11px;line-height:1.35;text-align:left;cursor:pointer}
+.hgc.on{border-style:solid;border-color:var(--ai)}
+.hgc b{color:var(--ai)}
+.hgc em{font-style:normal;color:var(--sub)}
+div.hgc{cursor:default}
+.hgc.none{color:var(--sub)}
 .squad.hd{padding:8px 12px}
 .squad.hd h2{margin:0}
 .shw label{display:flex;align-items:center;gap:3px;cursor:pointer}
@@ -131,7 +153,6 @@ textarea.t{min-height:70px;resize:vertical;font-family:ui-monospace,monospace;fo
 .stt em{font-style:normal;font-size:10px;color:var(--sub)}
 .stt b{font-size:14px}
 .stt small{font-size:9px;color:var(--sub)}
-.stt .sum{background:transparent;border:1px solid var(--gold)}
 .pic{position:relative;width:100%;aspect-ratio:150/210!important;border-radius:0!important;background:transparent!important;border:0!important;display:grid;place-items:center;color:var(--sub);font-size:11px;cursor:pointer;overflow:hidden;padding:0;text-align:center;height:auto!important}
 .pic img{width:100%;height:100%;object-fit:contain!important;display:block;object-position:center!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .pic:not(:has(img)){border:1px dashed var(--line)!important;border-radius:8px!important;background:var(--panel)!important}
@@ -239,20 +260,39 @@ body[data-bg="kasumi"]{background-color:#f1ebdb;background-image:linear-gradient
 .gb .thl .ib{width:100%}
 .gb .thl .tc[title]{width:calc(50% - 3px)!important;margin:1px 0!important}
 .gb .stt{margin:0 0 4px}
-.ownf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;margin:6px 0}.ownf .btn{margin-left:auto;padding:2px 8px;font-size:12px}.ownf small{color:var(--sub)}
-.orow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer;background:var(--panel)}.orow[hidden]{display:none}.orow input{width:18px;height:18px;flex:none}.orow .ic{width:36px;height:36px;flex:none;display:grid;place-items:center}.orow .ic img{max-width:100%;max-height:100%}.orow .tx{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.otu{margin-left:auto;font:inherit;font-size:12px;padding:2px 4px}.otu:disabled{opacity:.35}
-
+.ownf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;margin:6px 0}
+.ownf .btn{margin-left:auto;padding:2px 8px;font-size:12px}
+.ownf small{color:var(--sub)}
+.orow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer;background:var(--panel)}
+.orow[hidden]{display:none}
+.orow input{width:18px;height:18px;flex:none}
+.orow .ic{width:36px;height:36px;flex:none;display:grid;place-items:center}
+.orow .ic img{max-width:100%;max-height:100%}
+.orow .tx{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.otu{margin-left:auto;font:inherit;font-size:12px;padding:2px 4px}
+.otu:disabled{opacity:.35}
 @media all and (display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
-.legal{margin:6px 0 24px;padding-top:10px;border-top:1px solid rgba(0,0,0,.12);font-size:11px;line-height:1.7;color:var(--sub,#6b5d45)}.legal p{margin:0 0 4px}
-.guide{margin:10px 0;border:1px solid rgba(0,0,0,.15);border-radius:8px;background:rgba(255,255,255,.7);padding:6px 12px;font-size:13px;line-height:1.7}.guide summary{cursor:pointer;font-weight:700}.guide h4{margin:10px 0 2px;font-size:13px;color:#2c4a6b}.guide ul{margin:0;padding-left:20px}
-.dti{position:absolute;top:3px;right:5px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #9a8a6a;color:#2c4a6b;font-size:15px;line-height:1;cursor:pointer;z-index:2}.dti:hover{background:#f3ecdc}
-.sk,.it,.csk{position:relative}.csk .dti{position:static;width:20px;height:20px;font-size:12px;margin-left:auto;flex:none}.it .dti{top:6px}
+.legal{margin:6px 0 24px;padding-top:10px;border-top:1px solid rgba(0,0,0,.12);font-size:11px;line-height:1.7;color:var(--sub,#6b5d45)}
+.legal p{margin:0 0 4px}
+.guide{margin:10px 0;border:1px solid rgba(0,0,0,.15);border-radius:8px;background:rgba(255,255,255,.7);padding:6px 12px;font-size:13px;line-height:1.7}
+.guide summary{cursor:pointer;font-weight:700}
+.guide h4{margin:10px 0 2px;font-size:13px;color:#2c4a6b}
+.guide ul{margin:0;padding-left:20px}
+.dti{position:absolute;top:3px;right:5px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #9a8a6a;color:#2c4a6b;font-size:15px;line-height:1;cursor:pointer;z-index:2}
+.dti:hover{background:#f3ecdc}
+.sk,.it,.csk{position:relative}
+.csk .dti{position:static;width:20px;height:20px;font-size:12px;margin-left:auto;flex:none}
+.it .dti{top:6px}
 .gr .sk.fixed .tx,.gr .sk .tx{padding-right:26px}
 .tc[data-act=dtl],.cth span[data-act=dtl]{cursor:pointer}
-.dtl{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}.dtl[hidden]{display:none}
+.dtl{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.dtl[hidden]{display:none}
 .dtl .bx{background:#fffdf7;border-radius:12px;max-width:440px;width:100%;max-height:80vh;overflow:auto;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.dtl .dh{display:flex;align-items:center;gap:10px;font-size:16px}.dtl .dh .ic{width:48px;height:48px;flex:none}.dtl .dm{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.dtl .dt{white-space:pre-wrap;line-height:1.8;font-size:14px;margin-bottom:14px}.dtl .btn{width:100%}
+.dtl .dh{display:flex;align-items:center;gap:10px;font-size:16px}
+.dtl .dh .ic{width:48px;height:48px;flex:none}
+.dtl .dm{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.dtl .dt{white-space:pre-wrap;line-height:1.8;font-size:14px;margin-bottom:14px}
+.dtl .btn{width:100%}
 </style>
 </head>
 <body data-bg="sei">
@@ -834,6 +874,8 @@ function openDtl(d){
 function closeDtl(){$('dtl').hidden=true}
 function troopLv(o,t){const a={},full={};(o.th||[]).forEach(x=>{const m=/部隊の(.+?)レベル(?:\+|が)(\d)/.exec(x[3]);if(!m)return;m[1].split('・').forEach(k=>{full[k]=(full[k]||0)+ +m[2];if(x[0]<=t)a[k]=(a[k]||0)+ +m[2]})});const ks=Object.keys(full);if(!ks.length)return '<span class="tc lk">なし</span>';return ks.map(k=>`<span class="tc${a[k]?'':' lk'}">${esc(k)}+${a[k]||0}${a[k]!==full[k]?`<small>最大+${full[k]}</small>`:''}</span>`).join('')}
 function troopSum(sq){const a={};sq.forEach(m=>{const o=G(m.g);if(!o)return;(o.th||[]).forEach(x=>{const r=/部隊の(.+?)レベル(?:\+|が)(\d)/.exec(x[3]);if(!r||x[0]>(m.t||0))return;r[1].split('・').forEach(k=>{a[k]=(a[k]||0)+ +r[2]})})});const ks=Object.keys(a);return '<div class="cts"><span class="ctl">兵種Lv合計</span>'+(ks.length?ks.map(k=>`<span class="tc">${esc(k)}+${a[k]}</span>`).join(''):'<span class="tc lk">なし</span>')+'</div>'}
+function cpAlign(){document.querySelectorAll('.cg3').forEach(g=>{const t=[...g.querySelectorAll('.ctop')];t.forEach(x=>x.style.minHeight='');const h=Math.max(0,...t.map(x=>x.offsetHeight));t.forEach(x=>x.style.minHeight=h+'px')})}
+addEventListener('resize',()=>{if(S.cp)cpAlign()});
 function compactHtml(){
   const ed=!S.cpall;
   const gs=S.cpall?S.groups.map((g,i)=>[g,i]).filter(([g])=>!grpEmpty(g)):[[S.groups[S.cur],S.cur]];
@@ -847,7 +889,7 @@ function compactHtml(){
         const o=G(m.g);if(!o)return ed?`<div class="cgn empty"><button type="button" class="cadd" data-act="pg" data-q="${q}" data-m="${j}">＋ 武将を選ぶ</button></div>`:'<div class="cgn empty"></div>';
         const ow=S.skl.find(x=>ownHas(x,o.n));
         const sk=[ow,K(m.s[1]),K(m.s[2])];
-        return `<div class="cgn"><div class="cinfo"><div class="chd"><div class="crole">${j===0?'大将':'副将'}</div><div class="cnm">${esc(o.n)}</div><div class="cmeta"><span>COST <b>${cOf(m.g)||'?'}</b></span>${ed?`<button type="button" class="ctu ctub" data-act="tuc" data-q="${q}" data-m="${j}" title="タップで凸数を変更">凸 <b>${m.t||0}</b></button>`:`<span class="ctu">凸 <b>${m.t||0}</b></span>`}</div></div><div class="ctr">${o.th?troopLv(o,m.t):(o.ar?esc(o.ar):'')}</div>${hgTxt(m,o)?`<div class="cth"><span>兵学 ${esc(hgTxt(m,o))}</span></div>`:''}${o.th&&o.th.length?`<div class="cth">${o.th.map((t,ti)=>`<span class="${t[0]>(m.t||0)?'lk':''}${t[2]==='金帯'?' kin':''}" data-act="dtl" data-k="t" data-id="${o.id}" data-i="${ti}" title="${esc(t[3]||'')}">${esc(t[1])}</span>`).join('')}</div>`:(o.tr?`<div class="cth"><span>${esc(o.tr)}</span></div>`:'')}`+sk.map((x,k)=>{const inner=x?`${ic(simg(x),'')}<span>${esc(x.n)}</span>${x.d||x.fx?DTI('s',x.id):''}`:'<span class="ic"></span><span class="no">'+(k&&ed?'＋ 戦法を選ぶ':'―')+'</span>';return (k&&ed)?`<button type="button" class="csk cskb" data-act="ps" data-q="${q}" data-m="${j}" data-k="${k}">${inner}</button>`:`<div class="csk">${inner}</div>`}).join('')+`</div><div class="cpic" ${ed?`data-act="pg" data-q="${q}" data-m="${j}" role="button" tabindex="0"`:''}>${gimg(o)?`<img src="${gimg(o)}" alt="">`:esc(o.n)}${m.t?`<span class="tbadge">凸${m.t}</span>`:''}</div></div>`}).join('')+'</div></section>'
+        return `<div class="cgn"><div class="cinfo"><div class="ctop"><div class="chd"><div class="crole">${j===0?'大将':'副将'}</div><div class="cnm">${esc(o.n)}</div><div class="cmeta"><span>COST <b>${cOf(m.g)||'?'}</b></span>${ed?`<button type="button" class="ctu ctub" data-act="tuc" data-q="${q}" data-m="${j}" title="タップで凸数を変更">凸 <b>${m.t||0}</b></button>`:`<span class="ctu">凸 <b>${m.t||0}</b></span>`}</div></div><div class="ctr">${o.th?troopLv(o,m.t):(o.ar?esc(o.ar):'')}</div>${o.th&&o.th.length?`<div class="cth">${o.th.map((t,ti)=>`<span class="${t[0]>(m.t||0)?'lk':''}${t[2]==='金帯'?' kin':''}" data-act="dtl" data-k="t" data-id="${o.id}" data-i="${ti}" title="${esc(t[3]||'')}">${esc(t[1])}</span>`).join('')}</div>`:(o.tr?`<div class="cth"><span>${esc(o.tr)}</span></div>`:'')}</div>`+sk.map((x,k)=>{const inner=x?`${ic(simg(x),'')}<span>${esc(x.n)}</span>${x.d||x.fx?DTI('s',x.id):''}`:'<span class="ic"></span><span class="no">'+(k&&ed?'＋ 戦法を選ぶ':'―')+'</span>';return (k&&ed)?`<button type="button" class="csk cskb" data-act="ps" data-q="${q}" data-m="${j}" data-k="${k}">${inner}</button>`:`<div class="csk">${inner}</div>`}).join('')+hgCp(m,o,q,j,ed)+`</div><div class="cpic" ${ed?`data-act="pg" data-q="${q}" data-m="${j}" role="button" tabindex="0"`:''}>${gimg(o)?`<img src="${gimg(o)}" alt="">`:esc(o.n)}${m.t?`<span class="tbadge">凸${m.t}</span>`:''}</div></div>`}).join('')+'</div></section>'
     }).join('');
     return (S.cpall?`<h3 class="cpgn">${esc(g.name||'編成'+(gi+1))}</h3>`:'')+`<div class="cpgrid">${sqs||'<p class="hint">武将が入っている部隊がありません</p>'}</div>`}).join('')}
 function render(){
@@ -861,11 +903,10 @@ function render(){
   $('shw').innerHTML='<b>部隊表示</b>'+g.sq.slice(0,g.cnt).map((_,i)=>'<label><input type="checkbox" data-show="'+i+'"'+(g.show[i]?' checked':'')+(i===0?' disabled':'')+'> '+(i+1)+'</label>').join('')+(g.cnt<5?'<button type="button" class="btn" data-act="sqadd">＋ 部隊を追加</button>':'<small>(最大5部隊)</small>');
   $('squads').classList.toggle('xp',!!S.xp);
   document.querySelector('main').classList.toggle('cp',!!S.cp);
-  if(S.cp){$('squads').innerHTML=compactHtml();return}
+  if(S.cp){$('squads').innerHTML=compactHtml();cpAlign();return}
   $('squads').innerHTML=g.sq.slice(0,g.cnt).map((sq,q)=>{if(!g.show[q])return '';
     const tot=sqCost(sq),unk=sq.filter(m=>m.g&&!cOf(m.g)).length;
-    const hd=false;
-    return `<section class="squad"><h2>第${q+1}部隊<button type="button" class="btn sd" data-act="sqdel" data-q="${q}">削除</button><span class="sc ${tot>COST_MAX?'over':tot===COST_MAX?'full':''}">コスト ${tot} / ${COST_MAX}${unk?` <small>(未設定${unk}人)</small>`:''}</span></h2>`+(hd?'':`<textarea class="t sqmemo" data-sqm="${q}" rows="1" maxlength="300" placeholder="この部隊のメモ(例: 対騎馬用、攻城用、使い方の注意)" aria-label="部隊のメモ">${esc((g.sqm||[])[q]||'')}</textarea>`)+(hd?'':'<div class="gens">')+(hd?[]:sq).map((m,j)=>{
+    return `<section class="squad"><h2>第${q+1}部隊<button type="button" class="btn sd" data-act="sqdel" data-q="${q}">削除</button><span class="sc ${tot>COST_MAX?'over':tot===COST_MAX?'full':''}">コスト ${tot} / ${COST_MAX}${unk?` <small>(未設定${unk}人)</small>`:''}</span></h2>`+`<textarea class="t sqmemo" data-sqm="${q}" rows="1" maxlength="300" placeholder="この部隊のメモ(例: 対騎馬用、攻城用、使い方の注意)" aria-label="部隊のメモ">${esc((g.sqm||[])[q]||'')}</textarea>`+'<div class="gens">'+sq.map((m,j)=>{
     const o=G(m.g),cv=o?(+o.c||0):0;
     return `<div class="gen"><div class="gl"><div class="role">${ROLES[j]}</div>
     <div class="pw"><button type="button" class="pic" data-act="pg" data-q="${q}" data-m="${j}" aria-label="武将を選ぶ">${o&&gimg(o)?`<img src="${gimg(o)}" alt="">`:(o?esc(o.n):'武将を選ぶ')}${o&&m.t?`<span class="tbadge">凸${m.t}</span>`:''}</button></div>
@@ -873,7 +914,7 @@ function render(){
     <div class="tou" role="group" aria-label="凸数">${[0,1,2,3,4,5].map(t=>`<button type="button" class="${m.t===t?'on':''}" data-act="tou" data-q="${q}" data-m="${j}" data-t="${t}">${t}</button>`).join('')}</div></div><div class="gr">
     ${m.s.map((id,k)=>{if(k===0){const u=o&&S.skl.find(x=>ownHas(x,o.n));return `<div class="sk fixed" title="${u?esc(u.d||u.fx):''}">${ic(simg(u),'固有')}<span class="tx"><b>${u?esc(u.n):'固有戦法'}<em>固有・変更不可${u&&u.p?' '+esc(u.type||'')+' '+u.p+'%':''}</em></b>${u&&(u.d||u.fx)?`<i>${esc(u.d||u.fx)}</i>`:(o?'':'<i>武将を選ぶと自動表示</i>')}</span>${u&&(u.d||u.fx)?DTI('s',u.id):''}</div>`}const s=K(id);return `<button type="button" class="sk" data-act="ps" data-q="${q}" data-m="${j}" data-k="${k}" title="${s?esc(s.d||s.fx):''}">${ic(s&&simg(s),SKL[k].slice(0,2))}<span class="tx"><b>${s?esc(s.n)+' '+rkH(s.rank)+(s.eff||[]).map(effH).join(''):SKL[k]}${s&&s.p?` <em>${esc(s.type||'')} ${s.p}%</em>`:''}</b>${s&&(s.d||s.fx)?`<i>${esc(s.d||s.fx)}</i>`:''}</span>${s&&(s.d||s.fx)?DTI('s',s.id):''}</button>`}).join('')}
     ${hgBtn(m,o,q,j)}</div><div class="gb">${o&&o.st?`<div class="stt">${STK.map((k,x)=>`<span title="${k} Lv1:${o.st[x][0]} 成長:${o.st[x][1]} Lv50:${o.st[x][2]}"><em>${k}</em><b>${Math.round(o.st[x][2])}</b>${S.xp?`<small>${o.st[x][0]}+${o.st[x][1]}/Lv</small>`:''}</span>`).join('')}</div>`:''}${o&&(o.ar||o.tr)?`<div class="inf">${o.th?`<div><span class="ib">兵種</span>${troopLv(o,m.t)}</div>`:(o.ar?`<div><span class="ib">兵種</span>${esc(o.ar)}</div>`:'')}${o.th&&o.th.length?`<div class="thl"><span class="ib">特性</span>${o.th.map((t,ti)=>{const lk=t[0]>m.t;return `<span class="tc${lk?' lk':''}${t[2]==='金帯'?' kin':''}" data-act="dtl" data-k="t" data-id="${o.id}" data-i="${ti}" title="${esc(t[1]+'('+(t[0]?t[0]+'凸':'無凸')+'): '+t[3])}">${tic(t[1])}${lk?'🔒':''}${esc(t[1])}<small>${t[0]?t[0]+'凸':'無凸'}</small></span>`}).join('')}</div>`:(o.tr?`<div><span class="ib">特性</span>${esc(o.tr)}</div>`:'')}</div>`:''}${o&&o.tu?`<div class="tu">${o.tu.split('\n').filter(Boolean).map(l=>{const n=+(l.match(/^(\d)/)||[])[1];return `<div class="${n&&n<=m.t?'on':'off'}">${esc(l)}</div>`}).join('')}</div>`:''}</div>
-    </div>`}).join('')+(hd?'':'</div>')+'</section>';}).join('');
+    </div>`}).join('')+'</div></section>';}).join('');
 }
 
 /* ---------- 兵学 (formation) ---------- */
@@ -884,7 +925,9 @@ function hgBtn(m,o,q,j){if(!o)return '';
   if(o.hn)return '<div class="hgb none"><b>兵学</b><span>兵学無し</span></div>';
   if(!o.hg&&!o.hs)return `<button type="button" class="hgb" data-act="hgo" data-q="${q}" data-m="${j}"><b>兵学</b><span>この武将の兵学データ未登録</span></button>`;
   const h=m.h,t=hgTxt(m,o),k=h&&h.k&&HGF('ki',h.k);
-  return `<button type="button" class="hgb${t?' on':''}" data-act="hgo" data-q="${q}" data-m="${j}"><b>兵学</b>${k&&k.img?`<img src="${k.img}" alt="">`:''}<span>${t?esc(t):'未設定(タップで設定)'}</span>${h&&h.c?`<em>${hgUsed(h)}/${h.p||S.hg.pt.base}pt</em>`:''}</button>`}
+  return `<button type="button" class="hgb${t?' on':''}" data-act="hgo" data-q="${q}" data-m="${j}"><b>兵学</b>${k&&k.img?`<img src="${k.img}" alt="">`:''}<span>${t?esc(t):'未設定(タップで設定)'}</span></button>`}
+function hgCp(m,o,q,j,ed){if(o.hn)return '<div class="hgc none">兵学無し</div>';if(!o.hg&&!o.hs)return '';const t=hgTxt(m,o),h=m.h,u='';
+  return ed?`<button type="button" class="hgc${t?' on':''}" data-act="hgo" data-q="${q}" data-m="${j}"><b>兵学</b> ${t?esc(t):'未設定'}${u}</button>`:(t?`<div class="hgc on"><b>兵学</b> ${esc(t)}${u}</div>`:'')}
 let hgq=null;
 function hgOpen(q,j){
   hgq={q,j};hgDraw()}
@@ -922,15 +965,23 @@ function pl(){
 }
 /* ---------- owned ---------- */
 let ot='g';
+let ofs={g:{fac:'',st:'',srt:''},s:{fac:'',st:'',rk:'',ef:'',srt:''}};
+function ownFilt(){const F=ofs[ot],O=S.own[ot];let r=ownList().filter(x=>(!F.fac||(ot==='g'?x.f:x.type)===F.fac)&&(!F.st||(F.st==='y')===!!O[x.n])&&(ot==='g'||((!F.rk||x.rank===F.rk)&&(!F.ef||(x.eff||[]).includes(F.ef)))));
+  if(F.srt==='kana')r.sort((a,b)=>(a.n||'').localeCompare(b.n||'','ja'));
+  else if(ot==='g'&&F.srt){const cs=x=>+x.c||0,m=F.srt;r.sort((a,b)=>m==='rd'?rarOf(a)-rarOf(b)||cs(b)-cs(a):m==='ra'?rarOf(b)-rarOf(a)||cs(a)-cs(b):m==='cd'?cs(b)-cs(a)||rarOf(a)-rarOf(b):cs(a)-cs(b)||rarOf(b)-rarOf(a));r=r.filter(x=>+x.c).concat(r.filter(x=>!+x.c))}
+  else if(ot==='s'&&F.srt==='rk'){const o=['S','A','B','C','D'];r.sort((a,b)=>o.indexOf(a.rank)-o.indexOf(b.rank))}
+  return r}
+const ochips=(k,l)=>`<div class="chips">${l.map(([v,t])=>`<button class="chip" data-act="of" data-k="${k}" data-v="${v}" aria-pressed="${ofs[ot][k]===v}">${t}</button>`).join('')}</div>`;
 function ownList(){return ot==='g'?S.gen:S.skl.filter(x=>(!x.own||CARD[x.n])&&x.rank!=='C'&&x.rank!=='D')}
 function openOwn(){
-  const ov=$('ov');ov.hidden=false;const L=ownList(),O=S.own[ot];
+  const ov=$('ov');ov.hidden=false;const oq0=$('oq')?$('oq').value:'';const L=ownFilt(),O=S.own[ot],F=ofs[ot];
   const cnt=k=>Object.keys(S.own[k]).length;
   ov.innerHTML=`<div class="box"><div class="hd"><h3>所有登録</h3><button class="btn" data-act="close">閉じる</button></div>
   <div class="sub"><button class="tab" aria-selected="${ot==='g'}" data-act="ot" data-v="g">所有武将 ${cnt('g')}/${S.gen.length}</button><button class="tab" aria-selected="${ot==='s'}" data-act="ot" data-v="s">所有戦法 ${cnt('s')}/${ownListN('s')}</button><span class="sp"></span><button class="btn" data-act="oall">表示中を全て登録</button><button class="btn" data-act="onone">表示中を全て解除</button></div>
   <p class="hint" style="margin:0">持っている${ot==='g'?'武将':'戦法'}にチェックを入れてください。登録があると、選択画面は「所有のみ表示」が最初からオンになります。</p>
-  <input class="t" id="oq" placeholder="名前で検索" aria-label="検索" style="margin:6px 0"><div class="list" id="olist">${L.map(x=>`<label class="orow" data-nm="${esc((x.n||'')+' '+(x.own||''))}"><input type="checkbox" data-own="${esc(x.n)}"${O[x.n]?' checked':''}><span class="ic">${pimg(x)?`<img src="${pimg(x)}" alt="">`:''}</span><span class="tx"><b>${esc(x.n)}</b>${ot==='s'?tagH(x):(tagOf(x)?`<span class="tag">${esc(tagOf(x))}</span>`:'')}</span>${ot==='g'?`<select class="otu" data-otu="${esc(x.n)}" aria-label="凸数"${O[x.n]?'':' disabled'}>${[0,1,2,3,4,5].map(t=>`<option value="${t}"${O[x.n]&&O[x.n].t===t?' selected':''}>凸${t}</option>`).join('')}</select>`:''}</label>`).join('')}</div></div>`;
-  $('oq').addEventListener('input',()=>{const f=$('oq').value.trim().toLowerCase();document.querySelectorAll('#olist .orow').forEach(r=>r.hidden=!!f&&!r.dataset.nm.toLowerCase().includes(f))});
+  <input class="t" id="oq" placeholder="名前で検索" aria-label="検索" style="margin:6px 0" value="${esc(oq0)}">${ochips('st',[['','登録:全て'],['y','登録済み'],['n','未登録']])}${ochips('fac',(ot==='g'?FACL:SKT))}${ot==='s'?ochips('rk',[['','品質:全て'],...RKL.map(k=>[k,rkH(k)])])+ochips('ef',[['','効果:全て'],...EFF.map(k=>[k,effH(k)])]):''}<div class="srt"><label>並び替え <select id="osrt">${(ot==='g'?[['','標準'],['kana','名前順'],['rd','レア度 高い順'],['ra','レア度 低い順'],['cd','コスト 高い順'],['ca','コスト 低い順']]:[['','標準'],['kana','名前順'],['rk','品質順']]).map(([v,t])=>`<option value="${v}"${F.srt===v?' selected':''}>${t}</option>`).join('')}</select></label><small>${L.length}件表示</small></div><div class="list" id="olist">${L.map(x=>`<label class="orow" data-nm="${esc((x.n||'')+' '+(x.own||''))}"><input type="checkbox" data-own="${esc(x.n)}"${O[x.n]?' checked':''}><span class="ic">${pimg(x)?`<img src="${pimg(x)}" alt="">`:''}</span><span class="tx"><b>${esc(x.n)}</b>${ot==='s'?tagH(x):(tagOf(x)?`<span class="tag">${esc(tagOf(x))}</span>`:'')}</span>${ot==='g'?`<select class="otu" data-otu="${esc(x.n)}" aria-label="凸数"${O[x.n]?'':' disabled'}>${[0,1,2,3,4,5].map(t=>`<option value="${t}"${O[x.n]&&O[x.n].t===t?' selected':''}>凸${t}</option>`).join('')}</select>`:''}</label>`).join('')}</div></div>`;
+  const ofl=()=>{const f=$('oq').value.trim().toLowerCase();document.querySelectorAll('#olist .orow').forEach(r=>r.hidden=!!f&&!r.dataset.nm.toLowerCase().includes(f))};$('oq').addEventListener('input',ofl);ofl();
+  $('osrt').addEventListener('change',()=>{ofs[ot].srt=$('osrt').value;openOwn()});
 }
 function ownListN(k){const t=ot;ot=k;const n=ownList().length;ot=t;return n}
 /* ---------- manager ---------- */
@@ -1104,10 +1155,10 @@ document.addEventListener('click',e=>{
   else if(a==='mg')openMgr();
   else if(a==='own'){openOwn()}
   else if(a==='ot'){ot=d.v;openOwn()}
+  else if(a==='of'){ofs[ot][d.k]=ofs[ot][d.k]===d.v&&d.v?'':d.v;openOwn()}
   else if(a==='oall'||a==='onone'){document.querySelectorAll('#olist .orow:not([hidden]) [data-own]').forEach(c=>{if(a==='oall'){if(!S.own[ot][c.dataset.own])S.own[ot][c.dataset.own]=ot==='g'?{t:0}:1}else delete S.own[ot][c.dataset.own]});save();const q=$('oq').value;openOwn();$('oq').value=q;$('oq').dispatchEvent(new Event('input'))}
   else if(a==='mt'){mt=d.v;openMgr()}
   else if(a==='hv'){hv=d.v;openMgr()}
-  else if(a==='kes'){const x=H(d.id);if(x){x.sei=x.sei||[];const i=x.sei.indexOf(d.v);i<0?x.sei.push(d.v):x.sei.splice(i,1);b.setAttribute('aria-pressed',i<0);const sm=b.closest('details').querySelector('summary');sm.textContent=`この奇で選べる兵学・正(${x.sei.length}/6)`;save()}}
   else if(a==='gk'){const x=G(d.id);if(x){x.hg=x.hg||{};const l=x.hg[d.c]=x.hg[d.c]||[];const i=l.indexOf(d.v);i<0?l.push(d.v):l.splice(i,1);if(!l.length)delete x.hg[d.c];if(!Object.keys(x.hg).length)delete x.hg;b.setAttribute('aria-pressed',i<0);save()}}
   else if(a==='gs'){const x=G(d.id);if(x){x.hs=x.hs||{};const l=x.hs[d.c]=x.hs[d.c]||[];const i=l.indexOf(d.v);i<0?l.push(d.v):l.splice(i,1);if(!l.length)delete x.hs[d.c];if(!Object.keys(x.hs).length)delete x.hs;b.setAttribute('aria-pressed',i<0);const dv=b.parentElement.previousElementSibling;if(dv)dv.textContent=`${d.c} 兵学・正(${l.length}/6)`;save()}}
   else if(a==='gn'){const x=G(d.id);if(x){if(b.checked)x.hn=1;else delete x.hn;save();openMgr()}}
