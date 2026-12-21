@@ -951,13 +951,17 @@ function hgDraw(){
   const ps=$('hgp');if(ps)ps.addEventListener('change',()=>{h.p=+ps.value;if(hgUsed(h)>h.p){h.s={};toast('上限を下回ったため正の割り振りをリセットしました')}save();hgDraw()})}
 /* ---------- picker ---------- */
 let pk=null;
+const pfDef=k=>({fac:'',rk:'',ef:'',q:'',srt:'',own:Object.keys(S.own[k]).length>0});
+function pfInit(p){const sv=(S.ui&&S.ui[p.kind])||null;Object.assign(p,pfDef(p.kind),sv||{})}
+function pfSave(){if(!pk)return;if(!S.ui)S.ui={};S.ui[pk.kind]={fac:pk.fac,rk:pk.rk,ef:pk.ef,q:pk.q||'',srt:pk.srt||'',own:!!pk.own};save()}
 function openPicker(p){
-  pk=p;pk.fac='';pk.rk='';pk.ef='';pk.own=Object.keys(S.own[p.kind]).length>0;const ov=$('ov');ov.hidden=false;
-  ov.innerHTML=`<div class="box"><div class="hd"><h3>${p.kind==='g'?'武将を選ぶ':'戦法を選ぶ(効果つき)'}</h3><button class="btn" data-act="none">外す</button><button class="btn" data-act="close">閉じる</button></div><input class="t" id="pks" placeholder="名前${p.kind==='s'?'・効果':''}で検索" aria-label="検索"><label class="ownf"><input type="checkbox" id="pko"${pk.own?' checked':''}> 所有${p.kind==='g'?'武将':'戦法'}のみ表示 <small>(${Object.keys(S.own[p.kind]).length}件登録)</small><button type="button" class="btn" data-act="own">所有登録</button></label>${chips(p.kind==='g'?FACL:SKT,'fac','')}${p.kind==='s'?chips([['','品質:全て'],...RKL.map(k=>[k,rkH(k)])],'rk','').replace(/(data-v="[CD]")/g,'$1 disabled title="伝授戦法にありません" style="opacity:.35;cursor:not-allowed"')+chips([['','効果:全て'],...EFF.map(k=>[k,effH(k)])],'ef','').replace(/(data-v="(?:援護|兵略・複数)")/g,'$1 disabled title="該当する戦法がありません" style="opacity:.35;cursor:not-allowed"'):''}${p.kind==='g'?'<div class="srt"><label>並び替え <select id="srt"><option value="">標準</option><option value="rd">レア度 高い順</option><option value="ra">レア度 低い順</option><option value="cd">コスト 高い順</option><option value="ca">コスト 低い順</option></select></label></div>':''}<div class="list" id="pkl"></div></div>`;
-  $('pks').addEventListener('input',pl);$('pko').addEventListener('change',()=>{pk.own=$('pko').checked;pl()});if($('srt'))$('srt').addEventListener('change',pl);pl();
+  pk=p;pfInit(p);const ov=$('ov');ov.hidden=false;
+  ov.innerHTML=`<div class="box"><div class="hd"><h3>${p.kind==='g'?'武将を選ぶ':'戦法を選ぶ(効果つき)'}</h3><button class="btn" data-act="pfr" title="検索・絞り込み・並び替えを初期値に戻す">条件リセット</button><button class="btn" data-act="none">外す</button><button class="btn" data-act="close">閉じる</button></div><input class="t" id="pks" value="${esc(pk.q||'')}" placeholder="名前${p.kind==='s'?'・効果':''}で検索" aria-label="検索"><label class="ownf"><input type="checkbox" id="pko"${pk.own?' checked':''}> 所有${p.kind==='g'?'武将':'戦法'}のみ表示 <small>(${Object.keys(S.own[p.kind]).length}件登録)</small><button type="button" class="btn" data-act="own">所有登録</button></label>${chips(p.kind==='g'?FACL:SKT,'fac',pk.fac)}${p.kind==='s'?chips([['','品質:全て'],...RKL.map(k=>[k,rkH(k)])],'rk',pk.rk).replace(/(data-v="[CD]")/g,'$1 disabled title="伝授戦法にありません" style="opacity:.35;cursor:not-allowed"')+chips([['','効果:全て'],...EFF.map(k=>[k,effH(k)])],'ef',pk.ef).replace(/(data-v="(?:援護|兵略・複数)")/g,'$1 disabled title="該当する戦法がありません" style="opacity:.35;cursor:not-allowed"'):''}${p.kind==='g'?'<div class="srt"><label>並び替え <select id="srt"><option value="">標準</option><option value="rd">レア度 高い順</option><option value="ra">レア度 低い順</option><option value="cd">コスト 高い順</option><option value="ca">コスト 低い順</option></select></label></div>':''}<div class="list" id="pkl"></div></div>`;
+  if($('srt'))$('srt').value=pk.srt||'';$('pks').addEventListener('input',pl);$('pko').addEventListener('change',()=>{pk.own=$('pko').checked;pl()});if($('srt'))$('srt').addEventListener('change',pl);pl();
 }
 function usedMap(q,m){const u={};S.groups[S.cur].sq.forEach((sq,i)=>sq.forEach((x,j)=>{if(i===q&&j===m)return;const o=G(x.g);if(o&&!u[o.n])u[o.n]=i+1}));return u}
 function pl(){
+  pk.q=$('pks').value;pk.srt=$('srt')?$('srt').value:'';pfSave();
   const f=$('pks').value.trim().toLowerCase(),L=pk.kind==='g'?S.gen:S.skl.filter(x=>(!x.own||CARD[x.n])&&x.rank!=='C'&&x.rank!=='D');
   let r=L.filter(x=>(!f||(x.n+(x.fx||'')+(x.d||'')+(x.type||'')+(x.own||'')).toLowerCase().includes(f))&&(!pk.fac||(pk.kind==='g'?x.f:x.type)===pk.fac)&&(!pk.own||S.own[pk.kind][x.n])&&(pk.kind==='g'||((!pk.rk||x.rank===pk.rk)&&(!pk.ef||(x.eff||[]).includes(pk.ef)))));
   if(pk.kind==='g'&&$('srt')&&$('srt').value){const m=$('srt').value,cs=x=>+x.c||0;r.sort((a,b)=>m==='rd'?rarOf(a)-rarOf(b)||cs(b)-cs(a):m==='ra'?rarOf(b)-rarOf(a)||cs(a)-cs(b):m==='cd'?cs(b)-cs(a)||rarOf(a)-rarOf(b):cs(a)-cs(b)||rarOf(b)-rarOf(a));r=r.filter(x=>+x.c).concat(r.filter(x=>!+x.c))}
@@ -967,7 +971,9 @@ function pl(){
 }
 /* ---------- owned ---------- */
 let ot='g';
-let ofs={g:{fac:'',st:'',srt:''},s:{fac:'',st:'',rk:'',ef:'',srt:''}};
+const ofDef=()=>({g:{fac:'',st:'',srt:''},s:{fac:'',st:'',rk:'',ef:'',srt:''}});
+let ofs=Object.assign(ofDef(),(S.ui&&S.ui.o)||{});
+const ofSave=()=>{if(!S.ui)S.ui={};S.ui.o=ofs;save()};
 function ownFilt(){const F=ofs[ot],O=S.own[ot];let r=ownList().filter(x=>(!F.fac||(ot==='g'?x.f:x.type)===F.fac)&&(!F.st||(F.st==='y')===!!O[x.n])&&(ot==='g'||((!F.rk||x.rank===F.rk)&&(!F.ef||(x.eff||[]).includes(F.ef)))));
   if(F.srt==='kana')r.sort((a,b)=>(a.n||'').localeCompare(b.n||'','ja'));
   else if(ot==='g'&&F.srt){const cs=x=>+x.c||0,m=F.srt;r.sort((a,b)=>m==='rd'?rarOf(a)-rarOf(b)||cs(b)-cs(a):m==='ra'?rarOf(b)-rarOf(a)||cs(a)-cs(b):m==='cd'?cs(b)-cs(a)||rarOf(a)-rarOf(b):cs(a)-cs(b)||rarOf(b)-rarOf(a));r=r.filter(x=>+x.c).concat(r.filter(x=>!+x.c))}
@@ -979,11 +985,11 @@ function openOwn(){
   const ov=$('ov');ov.hidden=false;const oq0=$('oq')?$('oq').value:'';const L=ownFilt(),O=S.own[ot],F=ofs[ot];
   const cnt=k=>Object.keys(S.own[k]).length;
   ov.innerHTML=`<div class="box"><div class="hd"><h3>所有登録</h3><button class="btn" data-act="close">閉じる</button></div>
-  <div class="sub"><button class="tab" aria-selected="${ot==='g'}" data-act="ot" data-v="g">所有武将 ${cnt('g')}/${S.gen.length}</button><button class="tab" aria-selected="${ot==='s'}" data-act="ot" data-v="s">所有戦法 ${cnt('s')}/${ownListN('s')}</button><span class="sp"></span><button class="btn" data-act="oall">表示中を全て登録</button><button class="btn" data-act="onone">表示中を全て解除</button></div>
+  <div class="sub"><button class="tab" aria-selected="${ot==='g'}" data-act="ot" data-v="g">所有武将 ${cnt('g')}/${S.gen.length}</button><button class="tab" aria-selected="${ot==='s'}" data-act="ot" data-v="s">所有戦法 ${cnt('s')}/${ownListN('s')}</button><span class="sp"></span><button class="btn" data-act="ofr">条件リセット</button><button class="btn" data-act="oall">表示中を全て登録</button><button class="btn" data-act="onone">表示中を全て解除</button></div>
   <p class="hint" style="margin:0">持っている${ot==='g'?'武将':'戦法'}にチェックを入れてください。登録があると、選択画面は「所有のみ表示」が最初からオンになります。</p>
   <input class="t" id="oq" placeholder="名前で検索" aria-label="検索" style="margin:6px 0" value="${esc(oq0)}">${ochips('st',[['','登録:全て'],['y','登録済み'],['n','未登録']])}${ochips('fac',(ot==='g'?FACL:SKT))}${ot==='s'?ochips('rk',[['','品質:全て'],...RKL.map(k=>[k,rkH(k)])])+ochips('ef',[['','効果:全て'],...EFF.map(k=>[k,effH(k)])]):''}<div class="srt"><label>並び替え <select id="osrt">${(ot==='g'?[['','標準'],['kana','名前順'],['rd','レア度 高い順'],['ra','レア度 低い順'],['cd','コスト 高い順'],['ca','コスト 低い順']]:[['','標準'],['kana','名前順'],['rk','品質順']]).map(([v,t])=>`<option value="${v}"${F.srt===v?' selected':''}>${t}</option>`).join('')}</select></label><small>${L.length}件表示</small></div><div class="list" id="olist">${L.map(x=>`<label class="orow" data-nm="${esc((x.n||'')+' '+(x.own||''))}"><input type="checkbox" data-own="${esc(x.n)}"${O[x.n]?' checked':''}><span class="ic">${pimg(x)?`<img src="${pimg(x)}" alt="">`:''}</span><span class="tx"><b>${esc(x.n)}</b>${ot==='s'?tagH(x):(tagOf(x)?`<span class="tag">${esc(tagOf(x))}</span>`:'')}</span>${ot==='g'?`<select class="otu" data-otu="${esc(x.n)}" aria-label="凸数"${O[x.n]?'':' disabled'}>${[0,1,2,3,4,5].map(t=>`<option value="${t}"${O[x.n]&&O[x.n].t===t?' selected':''}>凸${t}</option>`).join('')}</select>`:''}</label>`).join('')}</div></div>`;
   const ofl=()=>{const f=$('oq').value.trim().toLowerCase();document.querySelectorAll('#olist .orow').forEach(r=>r.hidden=!!f&&!r.dataset.nm.toLowerCase().includes(f))};$('oq').addEventListener('input',ofl);ofl();
-  $('osrt').addEventListener('change',()=>{ofs[ot].srt=$('osrt').value;openOwn()});
+  $('osrt').addEventListener('change',()=>{ofs[ot].srt=$('osrt').value;ofSave();openOwn()});
 }
 function ownListN(k){const t=ot;ot=k;const n=ownList().length;ot=t;return n}
 /* ---------- manager ---------- */
@@ -1193,7 +1199,8 @@ document.addEventListener('click',e=>{
   else if(a==='mg')openMgr();
   else if(a==='own'){openOwn()}
   else if(a==='ot'){ot=d.v;openOwn()}
-  else if(a==='of'){ofs[ot][d.k]=ofs[ot][d.k]===d.v&&d.v?'':d.v;openOwn()}
+  else if(a==='of'){ofs[ot][d.k]=ofs[ot][d.k]===d.v&&d.v?'':d.v;ofSave();openOwn()}
+  else if(a==='ofr'){ofs=ofDef();if(S.ui)delete S.ui.o;save();openOwn();toast('条件を初期値に戻しました')}
   else if(a==='oall'||a==='onone'){document.querySelectorAll('#olist .orow:not([hidden]) [data-own]').forEach(c=>{if(a==='oall'){if(!S.own[ot][c.dataset.own])S.own[ot][c.dataset.own]=ot==='g'?{t:0}:1}else delete S.own[ot][c.dataset.own]});save();const q=$('oq').value;openOwn();$('oq').value=q;$('oq').dispatchEvent(new Event('input'))}
   else if(a==='mt'){mt=d.v;openMgr()}
   else if(a==='hv'){hv=d.v;openMgr()}
@@ -1203,6 +1210,7 @@ document.addEventListener('click',e=>{
   else if(a==='mf'){mf=d.v;openMgr()}
   else if(a==='mm'){mm=d.v;openMgr()}else if(a==='sr'){sr=d.v;openMgr()}else if(a==='sy'){sy=d.v;openMgr()}else if(a==='so'){so=d.v;openMgr()}else if(a==='sm'){sm=d.v;openMgr()}
   else if(a==='an'){const x=G(d.id);if(x){const i=document.querySelector(`#ov [data-f=ar][data-id="${d.id}"]`);if(b.checked){x.an=1;x.ar='';if(i){i.value='';i.disabled=true}}else{delete x.an;if(i)i.disabled=false}save()}}
+  else if(a==='pfr'){if(S.ui)delete S.ui[pk.kind];const p=pk;pfInit(p);openPicker(p);toast('条件を初期値に戻しました')}
   else if(a==='fac'||a==='rk'||a==='ef'){pk[a==='fac'?'fac':a]=d.v;document.querySelectorAll('#ov .chip[data-act='+a+']').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===d.v));pl()}
   else if(a==='eft'){const x=K(d.id);if(x){x.eff=x.eff||[];const i=x.eff.indexOf(d.v);i<0?x.eff.push(d.v):x.eff.splice(i,1);x.eff=EFF.filter(k=>x.eff.includes(k));b.setAttribute('aria-pressed',i<0);save()}}
   else if(a==='add'&&mt==='h'){const n={id:uid(),n:'',img:''};if(hv==='sys')Object.assign(n,{s:'',d:''});else if(hv==='ki')Object.assign(n,{cat:'',d:''});else Object.assign(n,{cat:'',ki:'',d1:'',d2:''});S.hg[hv].unshift(n);openMgr();save()}
